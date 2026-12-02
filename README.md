@@ -6,6 +6,9 @@ A Joomla module that shows whether your game servers and Discord invites are up.
 - License: GPLv3 or later. GameQ by Austin Bischoff is bundled under LGPL-3.0 (`lib/GameQ/LICENSE.lgpl`).
 - Found a bug or have an idea? [Open an issue](https://github.com/Yamiru/JM-GameServerlistMonR/issues).
 
+![Imgur Image](https://i.imgur.com/9Zi9ZOz.png)
+
+
 ## Features
 
 - Show servers as a list or as cards. Visitors can click an address to copy it. Online rows get a Connect button for Steam games, a Join button for Discord, or a Copy IP button for everything else.
@@ -19,6 +22,12 @@ A Joomla module that shows whether your game servers and Discord invites are up.
 - Give any server its own icon from the Media Manager.
 - Create as many copies of the module as you like, each with its own servers and look.
 - New versions arrive through the Joomla updater.
+
+## Screenshot
+![Imgur Image](https://i.imgur.com/2ZiMAON.png)
+![Imgur Image](https://i.imgur.com/hkF09L7.png)
+![Imgur Image](https://i.imgur.com/ECKrUSQ.png)
+
 
 ## Install
 

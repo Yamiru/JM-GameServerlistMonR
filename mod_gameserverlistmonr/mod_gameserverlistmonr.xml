@@ -10,6 +10,7 @@
 	<version>1.0.0</version>
 	<description>MOD_GAMESERVERLISTMONR_XML_DESCRIPTION</description>
 	<namespace path="src">Yamiru\Module\GameServerListMonR</namespace>
+	<scriptfile>script.php</scriptfile>
 	<files>
 		<folder module="mod_gameserverlistmonr">services</folder>
 		<folder>language</folder>

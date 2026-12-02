@@ -2,7 +2,7 @@
 
 A Joomla module that shows whether your game servers and Discord invites are up. Each row has the server name, the player count, the map and an online or offline status. The bundled [GameQ](https://github.com/Austinb/GameQ) library covers over 140 games.
 
-- Requires Joomla 5 or 6 and PHP 8.1+
+- Requires Joomla 5 or newer and PHP 8.1+
 - License: GPLv3 or later. GameQ by Austin Bischoff is bundled under LGPL-3.0 (`lib/GameQ/LICENSE.lgpl`).
 - Found a bug or have an idea? [Open an issue](https://github.com/Yamiru/JM-GameServerlistMonR/issues).
 

@@ -4,7 +4,7 @@ You don't need any technical experience. Just do the steps in order.
 
 ## What you need
 
-- A website running Joomla 5 or 6.
+- A website running Joomla 5 or newer.
 - Your administrator user name and password.
 - The file `mod_gameserverlistmonr.zip`.
 - The address and port of your game server (for example `mc.myserver.com` and `25565`).

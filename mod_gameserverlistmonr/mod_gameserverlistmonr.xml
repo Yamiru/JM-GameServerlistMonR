@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>MOD_GAMESERVERLISTMONR</name>
+	<author>Yamiru</author>
+	<authorEmail>soulstrikedevs@gmail.com</authorEmail>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Yamiru</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<authorUrl>https://github.com/Yamiru/JM-GameServerlistMonR</authorUrl>
+	<version>1.0.0</version>
+	<description>MOD_GAMESERVERLISTMONR_XML_DESCRIPTION</description>
+	<namespace path="src">Yamiru\Module\GameServerListMonR</namespace>
+	<files>
+		<folder module="mod_gameserverlistmonr">services</folder>
+		<folder>language</folder>
+		<folder>lib</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<filename>LICENSE.txt</filename>
+	</files>
+	<media destination="mod_gameserverlistmonr" folder="media">
+		<filename>joomla.asset.json</filename>
+		<folder>css</folder>
+		<folder>js</folder>
+	</media>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/mod_gameserverlistmonr.ini</language>
+		<language tag="en-GB">en-GB/mod_gameserverlistmonr.sys.ini</language>
+	</languages>
+	<updateservers>
+		<server type="extension" name="Game Server List MonR">https://raw.githubusercontent.com/Yamiru/JM-GameServerlistMonR/main/updates.xml</server>
+	</updateservers>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="status" type="list" label="MOD_GSL_MONR_STATUS" default="all">
+					<option value="all">MOD_GSL_MONR_STATUS_ALL</option>
+					<option value="online">MOD_GSL_MONR_STATUS_ONLINE</option>
+					<option value="offline">MOD_GSL_MONR_STATUS_OFFLINE</option>
+				</field>
+				<field name="sort" type="list" label="MOD_GSL_MONR_SORT" default="manual">
+					<option value="manual">MOD_GSL_MONR_SORT_MANUAL</option>
+					<option value="online">MOD_GSL_MONR_SORT_ONLINE</option>
+					<option value="players">MOD_GSL_MONR_SORT_PLAYERS</option>
+				</field>
+				<field name="limit" type="number" label="MOD_GSL_MONR_LIMIT" default="0" min="0" filter="integer" />
+				<field name="show_offline" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_OFFLINE" default="1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+			<fieldset name="servers" label="MOD_GSL_MONR_TAB_SERVERS" addfieldprefix="Yamiru\Module\GameServerListMonR\Site\Field">
+				<field name="servers" type="subform" label="MOD_GSL_MONR_SERVERS" description="MOD_GSL_MONR_SERVERS_DESC" multiple="true" hiddenLabel="true" layout="joomla.form.field.subform.repeatable-table" buttons="add,remove,move">
+					<form>
+						<field name="game" type="Games" label="MOD_GSL_MONR_SERVER_GAME" required="true" />
+						<field name="name" type="text" label="MOD_GSL_MONR_SERVER_NAME" />
+						<field name="ip" type="text" label="MOD_GSL_MONR_SERVER_IP" required="true" />
+						<field name="port" type="number" label="MOD_GSL_MONR_SERVER_PORT" min="0" max="65535" />
+						<field name="query_port" type="number" label="MOD_GSL_MONR_SERVER_QUERY_PORT" min="0" max="65535" />
+						<field name="icon" type="media" label="MOD_GSL_MONR_SERVER_ICON" preview="false" />
+					</form>
+				</field>
+			</fieldset>
+			<fieldset name="display" label="MOD_GSL_MONR_TAB_DISPLAY">
+				<field name="default_view" type="list" label="MOD_GSL_MONR_VIEW" default="table">
+					<option value="table">MOD_GSL_MONR_VIEW_TABLE</option>
+					<option value="cards">MOD_GSL_MONR_VIEW_CARDS</option>
+				</field>
+				<field name="theme" type="list" label="MOD_GSL_MONR_THEME" default="dark">
+					<option value="dark">MOD_GSL_MONR_THEME_DARK</option>
+					<option value="light">MOD_GSL_MONR_THEME_LIGHT</option>
+					<option value="auto">MOD_GSL_MONR_THEME_AUTO</option>
+					<option value="steam">Steam</option>
+					<option value="emerald">Emerald</option>
+					<option value="crimson">Crimson</option>
+					<option value="ocean">Ocean</option>
+					<option value="amethyst">Amethyst</option>
+					<option value="sunset">Sunset</option>
+					<option value="graphite">Graphite</option>
+					<option value="grass">Grass</option>
+					<option value="neon">Neon</option>
+					<option value="transparent">MOD_GSL_MONR_THEME_TRANSPARENT</option>
+				</field>
+				<field name="accent_color" type="color" label="MOD_GSL_MONR_ACCENT" default="#0ea5e9" />
+				<field name="density" type="list" label="MOD_GSL_MONR_DENSITY" default="normal">
+					<option value="normal">MOD_GSL_MONR_DENSITY_NORMAL</option>
+					<option value="compact">MOD_GSL_MONR_DENSITY_COMPACT</option>
+				</field>
+				<field name="radius" type="number" label="MOD_GSL_MONR_RADIUS" default="10" min="0" max="24" filter="integer" />
+				<field name="font_size" type="number" label="MOD_GSL_MONR_FONT_SIZE" default="14" min="11" max="22" filter="integer" />
+				<field name="name_max" type="number" label="MOD_GSL_MONR_NAME_MAX" default="0" min="0" max="200" filter="integer" />
+				<field name="show_map" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_MAP" default="1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="show_version" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_VERSION" default="0">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="show_players" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_PLAYERS" default="1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="show_copy" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_COPY" default="1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="show_connect" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_CONNECT" default="1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="show_refresh" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_REFRESH" default="1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="show_updated" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_UPDATED" default="1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="show_summary" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_SUMMARY" default="0">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="footer_text" type="text" label="MOD_GSL_MONR_FOOTER_TEXT" />
+				<field name="show_credit" type="radio" layout="joomla.form.field.radio.switcher" label="MOD_GSL_MONR_SHOW_CREDIT" default="0">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field name="cache_duration" type="number" label="MOD_GSL_MONR_CACHE_DURATION" description="MOD_GSL_MONR_CACHE_DURATION_DESC" default="300" min="30" max="3600" filter="integer" />
+				<field name="query_timeout" type="number" label="MOD_GSL_MONR_QUERY_TIMEOUT" default="3" min="1" max="10" filter="integer" />
+				<field name="auto_refresh" type="number" label="MOD_GSL_MONR_AUTO_REFRESH" default="0" min="0" max="3600" filter="integer" />
+				<field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout" />
+				<field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>

@@ -1,0 +1,434 @@
+/**
+ * @package     Game Server List MonR
+ * @copyright   (C) 2026 Yamiru
+ * @license     GNU General Public License version 3 or later
+ */
+
+.gsl-list {
+    --gsl-accent: #0ea5e9;
+    --gsl-accent-rgb: 14, 165, 233;
+    --gsl-bg: #0f172a;
+    --gsl-row: #1e293b;
+    --gsl-row-hover: #243247;
+    --gsl-border: rgba(148, 163, 184, 0.14);
+    --gsl-text: #e2e8f0;
+    --gsl-muted: #94a3b8;
+    --gsl-ok: #22c55e;
+    --gsl-busy: #f59e0b;
+    --gsl-bad: #ef4444;
+    /* Layout follows the width of the list, not the window: theme content columns are often narrow. */
+    container-type: inline-size;
+    /* A size container has no width of its own: without this it collapses inside grid or flex template positions. */
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0 auto 2rem;
+    padding: 1rem;
+    border-radius: calc(var(--gsl-radius, 10px) + 2px);
+    background: var(--gsl-bg);
+    color: var(--gsl-text);
+    font: var(--gsl-font-size, 14px)/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.gsl-list *,
+.gsl-list *::before {
+    box-sizing: border-box;
+}
+
+.gsl-theme-light {
+    --gsl-bg: #f8fafc;
+    --gsl-row: #ffffff;
+    --gsl-row-hover: #f1f5f9;
+    --gsl-border: #e2e8f0;
+    --gsl-text: #0f172a;
+    --gsl-muted: #64748b;
+}
+
+@media (prefers-color-scheme: light) {
+    .gsl-theme-auto {
+        --gsl-bg: #f8fafc;
+        --gsl-row: #ffffff;
+        --gsl-row-hover: #f1f5f9;
+        --gsl-border: #e2e8f0;
+        --gsl-text: #0f172a;
+        --gsl-muted: #64748b;
+    }
+}
+
+.gsl-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    color: var(--gsl-text);
+}
+
+.gsl-rows,
+.gsl-cards {
+    display: grid;
+    gap: 0.6rem;
+}
+
+/* Fixed-width trailing columns keep players, address and button aligned across rows. */
+.gsl-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr) 200px 210px 110px;
+    grid-template-areas: "title info players addr action";
+    align-items: center;
+    gap: 1rem;
+    min-height: 64px;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--gsl-border);
+    border-radius: var(--gsl-radius, 10px);
+    background: var(--gsl-row);
+    transition: background-color 0.15s;
+}
+
+.gsl-row:hover {
+    background: var(--gsl-row-hover);
+}
+
+.gsl-title-cell {
+    grid-area: title;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.gsl-info {
+    grid-area: info;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    min-width: 0;
+}
+
+.gsl-players {
+    grid-area: players;
+    justify-self: end;
+}
+
+.gsl-addr-cell {
+    grid-area: addr;
+    min-width: 0;
+}
+
+.gsl-action {
+    grid-area: action;
+}
+
+.gsl-icon {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.gsl-dot {
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--gsl-ok);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gsl-ok) 18%, transparent);
+}
+
+.gsl-offline .gsl-dot {
+    background: var(--gsl-bad);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gsl-bad) 18%, transparent);
+}
+
+.gsl-name {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* Discord rows have no Type/Map, so the name gets that column too. */
+@container (min-width: 861px) {
+    .gsl-no-info .gsl-title-cell {
+        grid-column: 1 / 3;
+    }
+
+    .gsl-no-info .gsl-info {
+        display: none;
+    }
+}
+
+.gsl-addr {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(var(--gsl-accent-rgb), 0.12);
+    color: var(--gsl-accent);
+    font: 12px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+button.gsl-addr {
+    cursor: copy;
+}
+
+button.gsl-addr:hover,
+.gsl-addr.gsl-copied {
+    background: rgba(var(--gsl-accent-rgb), 0.22);
+}
+
+.gsl-meta {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.gsl-label {
+    color: var(--gsl-muted);
+}
+
+.gsl-pill {
+    display: inline-block;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--gsl-ok) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--gsl-ok) 12%, transparent);
+    color: var(--gsl-ok);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.gsl-pill-busy {
+    border-color: color-mix(in srgb, var(--gsl-busy) 35%, transparent);
+    background: color-mix(in srgb, var(--gsl-busy) 12%, transparent);
+    color: var(--gsl-busy);
+}
+
+.gsl-pill-full,
+.gsl-pill-off {
+    border-color: color-mix(in srgb, var(--gsl-bad) 35%, transparent);
+    background: color-mix(in srgb, var(--gsl-bad) 12%, transparent);
+    color: var(--gsl-bad);
+}
+
+.gsl-pill-off {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.gsl-btn {
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--gsl-accent);
+    color: var(--gsl-btn-text, #fff);
+    font-weight: 700;
+    font-size: 12px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+
+.gsl-btn:hover,
+.gsl-btn:focus {
+    color: var(--gsl-btn-text, #fff);
+    filter: brightness(1.12);
+}
+
+.gsl-empty {
+    margin: 0;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--gsl-muted);
+}
+
+.gsl-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--gsl-muted);
+    font-size: 12px;
+}
+
+.gsl-footer a {
+    color: var(--gsl-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gsl-refresh {
+    margin-left: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gsl-accent);
+    font: inherit;
+    cursor: pointer;
+}
+
+.gsl-summary {
+    margin: 0 0 0.75rem;
+    color: var(--gsl-muted);
+    font-size: 13px;
+}
+
+.gsl-compact .gsl-row {
+    min-height: 48px;
+    padding: 0.45rem 0.9rem;
+}
+
+.gsl-compact .gsl-btn,
+.gsl-compact .gsl-addr {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+
+.gsl-compact .gsl-pill {
+    padding: 0.25rem 0.7rem;
+}
+
+.gsl-loading .gsl-body {
+    opacity: 0.55;
+    transition: opacity 0.2s;
+}
+
+.gsl-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+
+.gsl-cards .gsl-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "title title"
+        "info info"
+        "addr addr"
+        "players action";
+    gap: 0.6rem 0.75rem;
+}
+
+.gsl-cards .gsl-name {
+    white-space: normal;
+}
+
+.gsl-cards .gsl-players {
+    justify-self: start;
+}
+
+.gsl-cards .gsl-action:empty {
+    display: none;
+}
+
+@container (max-width: 860px) {
+    .gsl-row {
+        grid-template-columns: minmax(0, 1fr) auto 110px;
+        grid-template-areas:
+            "title players action"
+            "info addr addr";
+        gap: 0.5rem 0.75rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .gsl-addr-cell {
+        min-width: 0;
+    }
+
+    .gsl-info {
+        font-size: 0.93em;
+    }
+}
+
+@container (max-width: 520px) {
+    .gsl-pill {
+        border-radius: 14px;
+        white-space: normal;
+    }
+
+    .gsl-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "title title"
+            "info info"
+            "addr addr"
+            "players action";
+        gap: 0.6rem 0.75rem;
+        padding: 0.9rem 1rem;
+    }
+
+    .gsl-name {
+        font-size: 1.07em;
+        -webkit-line-clamp: 3;
+    }
+
+    .gsl-players {
+        justify-self: start;
+    }
+
+    .gsl-action:empty {
+        display: none;
+    }
+
+    .gsl-btn {
+        padding: 0.55rem 1.1rem;
+    }
+}
+
+/* Sidebars and small phones: one column, so the player count and the button never overlap. */
+@container (max-width: 340px) {
+    .gsl-row,
+    .gsl-cards .gsl-row {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "info"
+            "addr"
+            "players"
+            "action";
+        gap: 0.5rem;
+        padding: 0.7rem;
+    }
+
+    .gsl-players {
+        justify-self: stretch;
+        text-align: center;
+    }
+
+    .gsl-pill {
+        display: block;
+    }
+}
+
+/* Finger-sized targets on touch screens. */
+@media (pointer: coarse) {
+    .gsl-list .gsl-btn,
+    .gsl-list button.gsl-addr {
+        min-height: 44px;
+    }
+
+    .gsl-refresh {
+        min-height: 44px;
+        padding: 0 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gsl-row,
+    .gsl-btn {
+        transition: none;
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "mod_gameserverlistmonr",
+  "version": "1.0.0",
+  "assets": [
+    {
+      "name": "mod_gameserverlistmonr.style",
+      "type": "style",
+      "uri": "mod_gameserverlistmonr/style.css",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mod_gameserverlistmonr.script",
+      "type": "script",
+      "uri": "mod_gameserverlistmonr/script.js",
+      "version": "1.0.0",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+GameQ 3.1.0 (https://github.com/Austinb/GameQ), LGPL-3.0, see LICENSE.lgpl.
+Copyright (c) Austin Bischoff and GameQ contributors.
+
+Modified for Game Server List MonR:
+
+- All PHP files: blocks direct access outside Joomla (_JEXEC check).
+- Protocols/Ffow.php, Quake2.php, Quake3.php: added the missing licence header.
+- Protocols/Gamespy3.php: renamed a local variable.
+- Protocols/Eos.php: httpRequest() uses PHP streams instead of cURL.
+- Filters/Normalize.php: removed the unit-test data writer. Removed unused Secondstohuman, Stripcolors and Test filters.
+
+No other code was changed.
